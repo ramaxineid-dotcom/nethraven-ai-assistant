@@ -1,0 +1,17 @@
+{
+  "name": "nethraven-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'Static frontend with Vercel Serverless Functions'",
+    "start": "vercel dev"
+  },
+  "dependencies": {
+    "firebase-admin": "^13.0.0"
+  },
+  "devDependencies": {
+    "vercel": "^39.0.0"
+  }
+}

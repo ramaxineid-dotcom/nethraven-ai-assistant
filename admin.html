@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10090b">
+  <title>Nethraven Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="admin-body">
+
+  <main class="admin-shell">
+
+    <!-- LOGIN -->
+    <section class="admin-login" id="adminLogin">
+      <img
+        src="https://cdn.imagetourls.com/image/BLVAWFR0.jpg"
+        alt="Nethraven"
+        class="admin-logo"
+      >
+
+      <span class="eyebrow">RESTRICTED ACCESS</span>
+      <h1>Admin Panel</h1>
+      <p>Masuk untuk mengelola Nethraven AI.</p>
+
+      <form id="adminLoginForm">
+        <label for="adminPassword">Admin Password</label>
+        <input
+          type="password"
+          id="adminPassword"
+          placeholder="Enter admin password"
+          autocomplete="current-password"
+          required
+        >
+        <button type="submit" class="admin-submit">
+          Sign in
+        </button>
+        <p class="form-error" id="loginError"></p>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section class="admin-dashboard hidden" id="adminDashboard">
+
+      <header class="admin-topbar">
+        <div class="brand">
+          <img
+            src="https://cdn.imagetourls.com/image/BLVAWFR0.jpg"
+            alt="Nethraven"
+            class="brand-logo"
+          >
+          <span>NETHRAVEN <b>ADMIN</b></span>
+        </div>
+
+        <button class="small-button" id="adminLogoutBtn">
+          Logout
+        </button>
+      </header>
+
+      <div class="admin-heading">
+        <span class="eyebrow">CONTROL CENTER</span>
+        <h1>Dashboard</h1>
+        <p>Manage your AI platform.</p>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <span>Total Users</span>
+          <strong id="totalUsers">—</strong>
+        </div>
+        <div class="stat-card">
+          <span>Total Tokens</span>
+          <strong id="totalTokens">—</strong>
+        </div>
+        <div class="stat-card">
+          <span>AI Status</span>
+          <strong id="aiStatusText">—</strong>
+        </div>
+      </div>
+
+      <section class="admin-section">
+        <div class="section-heading">
+          <h2>AI Configuration</h2>
+        </div>
+
+        <div class="admin-panel">
+          <label for="aiStatus">AI Availability</label>
+          <select id="aiStatus">
+            <option value="online">Online</option>
+            <option value="offline">Offline</option>
+          </select>
+          <button class="admin-action" id="saveAiStatus">
+            Save AI Status
+          </button>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <div class="section-heading">
+          <h2>Branding</h2>
+        </div>
+
+        <div class="admin-panel">
+          <label for="logoUrl">Logo URL</label>
+          <input id="logoUrl" type="url"
+            placeholder="https://example.com/logo.png">
+
+          <label for="thumbnailUrl">Thumbnail URL</label>
+          <input id="thumbnailUrl" type="url"
+            placeholder="https://example.com/thumbnail.png">
+
+          <button class="admin-action" id="saveBranding">
+            Save Branding
+          </button>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <div class="section-heading">
+          <h2>User Management</h2>
+        </div>
+
+        <div class="admin-panel">
+          <input id="userSearch" type="text"
+            placeholder="Search user by email or UID">
+
+          <div id="userList" class="admin-user-list">
+            <p class="muted-text">User data will appear here.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-section">
+        <div class="section-heading">
+          <h2>Information Broadcast</h2>
+        </div>
+
+        <div class="admin-panel">
+          <label for="announcementTitle">Title</label>
+          <input id="announcementTitle"
+            placeholder="Announcement title">
+
+          <label for="announcementMessage">Message</label>
+          <textarea id="announcementMessage"
+            rows="4"
+            placeholder="Write an announcement..."></textarea>
+
+          <button class="admin-action" id="sendAnnouncement">
+            Publish Information
+          </button>
+        </div>
+      </section>
+
+      <p class="admin-footer">
+        Nethraven AI Administration
+      </p>
+
+    </section>
+  </main>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

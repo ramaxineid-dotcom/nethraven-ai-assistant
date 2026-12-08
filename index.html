@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=overlays-content">
+  <meta name="theme-color" content="#10090b">
+  <meta name="description" content="Nethraven AI - Your AI workspace">
+  <title>Nethraven AI</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="app-shell">
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="https://cdn.imagetourls.com/image/BLVAWFR0.jpg" alt="Nethraven AI" class="brand-logo">
+      <span>NETHRAVEN <b>AI</b></span>
+    </div>
+
+    <button class="icon-button" id="newChatBtn" aria-label="New chat">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </header>
+
+  <main class="main-content">
+
+    <!-- DASHBOARD -->
+    <section class="page active" id="page-dashboard">
+      <div class="welcome-heading">
+        <span class="eyebrow">YOUR AI WORKSPACE</span>
+        <h1>Think beyond<br><span>the ordinary.</span></h1>
+        <p>Selamat datang di Nethraven AI. Mulai ide baru dan buat sesuatu yang luar biasa.</p>
+      </div>
+
+      <div class="thumbnail-frame">
+        <img src="https://cdn.imagetourls.com/image/ouxOoBHY.png" alt="Nethraven AI Preview" class="main-thumbnail">
+      </div>
+
+      <div class="section-heading">
+        <h2>Explore</h2>
+        <span>Choose your workspace</span>
+      </div>
+
+      <div class="feature-grid">
+        <button class="feature-card" data-page="chat">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <strong>AI Chat</strong>
+          <span>Ask anything</span>
+        </button>
+
+        <button class="feature-card" data-page="code">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <strong>Code Studio</strong>
+          <span>Create and preview</span>
+        </button>
+      </div>
+
+      <div class="section-heading">
+        <h2>Recent chats</h2>
+        <button class="text-button" data-page="account">View history</button>
+      </div>
+
+      <div id="dashboardRecent" class="recent-list">
+        <div class="empty-card"><p>Belum ada percakapan.</p></div>
+      </div>
+    </section>
+
+    <!-- CODE -->
+    <section class="page" id="page-code">
+      <div class="page-heading">
+        <span class="eyebrow">DEVELOPMENT WORKSPACE</span>
+        <h1>Code Studio</h1>
+        <p>Tulis kode, jalankan preview, dan kembangkan ide lo.</p>
+      </div>
+
+      <div class="editor-card">
+        <div class="editor-toolbar">
+          <span>HTML Editor</span>
+          <div class="toolbar-actions">
+            <button class="small-button" id="clearCodeBtn">Clear</button>
+            <button class="small-button primary-button" id="runCodeBtn">Run Preview</button>
+          </div>
+        </div>
+
+        <textarea id="codeInput" spellcheck="false" placeholder="<!-- Tulis HTML lo di sini -->"></textarea>
+      </div>
+
+      <div class="preview-card">
+        <div class="preview-toolbar">
+          <span>Preview</span>
+          <button class="small-button" id="fullscreenPreviewBtn">Fullscreen</button>
+        </div>
+        <iframe id="codePreview" title="Code preview" sandbox="allow-scripts"></iframe>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="page" id="page-chat">
+      <div class="chat-header">
+        <div>
+          <span class="eyebrow">NETHRAVEN ASSISTANT</span>
+          <h1>AI Chat</h1>
+        </div>
+
+        <button class="icon-button" id="clearChatBtn" aria-label="Clear chat">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="chatMessages" class="chat-messages">
+        <div class="chat-empty">
+          <img src="https://cdn.imagetourls.com/image/BLVAWFR0.jpg" alt="Nethraven AI">
+          <h2>How can I help?</h2>
+          <p>Mulai percakapan baru bersama Nethraven AI.</p>
+        </div>
+      </div>
+
+      <form id="chatForm" class="chat-composer">
+        <textarea id="chatInput" rows="1" placeholder="Tanyakan sesuatu..." required></textarea>
+        <button type="submit" class="send-button" aria-label="Send message">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 19V5m-7 7 7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </form>
+    </section>
+
+    <!-- ACCOUNT -->
+    <section class="page" id="page-account">
+      <div class="page-heading">
+        <span class="eyebrow">PERSONAL SPACE</span>
+        <h1>Account</h1>
+        <p>Kelola akun dan preferensi Nethraven AI.</p>
+      </div>
+
+      <div class="account-card">
+        <div class="account-avatar">N</div>
+        <div class="account-info">
+          <strong id="accountName">Guest User</strong>
+          <span id="accountEmail">Belum login</span>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>Preferences</h3>
+        <div class="setting-row">
+          <div>
+            <strong>Language</strong>
+            <span>Choose website language</span>
+          </div>
+          <select id="languageSelect">
+            <option value="id">Indonesia</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>Your activity</h3>
+        <button class="setting-link" id="historyBtn">
+          <span>
+            <strong>Chat History</strong>
+            <small>Lihat percakapan sebelumnya</small>
+          </span>
+          <span class="setting-arrow">→</span>
+        </button>
+        <div id="historyList" class="recent-list">
+          <div class="empty-card"><p>Belum ada riwayat chat.</p></div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3>Account</h3>
+
+        <button class="setting-link" id="loginBtn">
+          <span>
+            <strong>Sign in</strong>
+            <small>Masuk ke akun Nethraven</small>
+          </span>
+          <span class="setting-arrow">→</span>
+        </button>
+
+        <button class="setting-link danger-text hidden" id="logoutBtn">
+          <span>
+            <strong>Sign out</strong>
+            <small>Keluar dari akun</small>
+          </span>
+          <span class="setting-arrow">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-page="dashboard">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </svg>
+      <span>DASHBOARD</span>
+    </button>
+
+    <button class="nav-item" data-page="code">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="m8 8-4 4 4 4m8-8 4 4-4 4M14 5l-4 14" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>CODE</span>
+    </button>
+
+    <button class="nav-item" data-page="chat">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.2A7.5 7.5 0 1 1 20 11.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </svg>
+      <span>CHAT</span>
+    </button>
+
+    <button class="nav-item" data-page="account">
+      <svg viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+      <span>AKUN</span>
+    </button>
+  </nav>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal" aria-hidden="true">
+  <section class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <button class="modal-close" id="closeAuthModal" aria-label="Tutup">×</button>
+
+    <div class="auth-brand">
+      <img src="https://cdn.imagetourls.com/image/BLVAWFR0.jpg" alt="">
+      <span>NETHRAVEN <b>AI</b></span>
+    </div>
+
+    <div class="auth-heading">
+      <span class="eyebrow">YOUR AI WORKSPACE</span>
+      <h2 id="authTitle">Welcome back.</h2>
+      <p id="authDescription">Masuk untuk melanjutkan ke Nethraven AI.</p>
+    </div>
+
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" data-auth-mode="login">Sign in</button>
+      <button type="button" class="auth-tab" data-auth-mode="register">Create account</button>
+    </div>
+
+    <form id="authForm">
+      <label for="authEmail">Email address</label>
+      <input type="email" id="authEmail" placeholder="name@example.com" autocomplete="email" required>
+
+      <label for="authPassword">Password</label>
+      <div class="password-field">
+        <input type="password" id="authPassword" placeholder="Masukkan password" autocomplete="current-password" minlength="6" required>
+        <button type="button" id="togglePassword">Show</button>
+      </div>
+
+      <div class="auth-error" id="authError" role="alert"></div>
+
+      <button type="submit" class="auth-submit" id="authSubmit">Sign in</button>
+    </form>
+
+    <p class="auth-footer">Your account is protected by Firebase Authentication.</p>
+  </section>
+</div>
+
+<!-- CONFIRM DIALOG -->
+<div class="modal-overlay dialog-overlay" id="confirmModal" aria-hidden="true">
+  <section class="confirm-modal" role="dialog" aria-modal="true">
+    <div class="confirm-icon">
+      <svg viewBox="0 0 24 24" fill="none">
+        <path d="M12 8v5m0 3h.01M4.9 19h14.2a1 1 0 0 0 .87-1.5L12.87 5.2a1 1 0 0 0-1.74 0L4.03 17.5a1 1 0 0 0 .87 1.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <h2 id="confirmTitle">Are you sure?</h2>
+    <p id="confirmMessage">Tindakan ini tidak dapat dibatalkan.</p>
+    <div class="confirm-actions">
+      <button type="button" class="dialog-button secondary" id="confirmCancel">Cancel</button>
+      <button type="button" class="dialog-button primary" id="confirmAccept">Continue</button>
+    </div>
+  </section>
+</div>
+
+<!-- TOAST -->
+<div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+<script type="module" src="app.js"></script>
+<script type="module" src="auth-ui.js"></script>
+</body>
+</html>
